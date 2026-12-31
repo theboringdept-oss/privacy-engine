@@ -1,0 +1,22 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "privacy-engine-rs"
+version = "0.3.0a1"
+description = "Optional native Rust accelerator extension (_privacy_engine_rs) for privacy-engine"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+]
+
+[tool.maturin]
+manifest-path = "crates/privacy-engine-py/Cargo.toml"
+module-name = "_privacy_engine_rs"
+bindings = "pyo3"
+profile = "release"
+strip = true

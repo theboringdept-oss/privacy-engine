@@ -1,0 +1,24 @@
+[package]
+name = "privacy-engine-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "privacy_engine_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "privacy-engine-server"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+privacy-engine-core = { path = "../privacy-engine-core", features = ["onnx", "sqlite"] }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util"] }
