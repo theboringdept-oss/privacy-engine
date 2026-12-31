@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 474" width="1120" height="474" role="img" aria-label="Which Privacy Engine Model Should You Pick?">
+  <title>Which Privacy Engine Model Should You Pick?</title>
+  <desc>Comparison card grid for the four standardized Privacy Engine ONNX INT8 CPU models: base (16.9M, default), mini (13.5M, tiny footprint), pro (32.1M, max recall), and nano (3.5M, firehose speed).</desc>
+  <defs>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="1118.5" height="472.5" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36.0" y="42.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a" text-anchor="start">Which Privacy Engine Model Should You Pick?</text>
+  <text x="36.0" y="66.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Call PrivacyEngine(model=&quot;base&quot;) — or &quot;nano&quot;, &quot;mini&quot;, &quot;pro&quot;. All 4 run locally via ONNX INT8 with zero PyTorch required.</text>
+  <rect x="30" y="92" width="250" height="344" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2" filter="url(#card-shadow)"/>
+  <rect x="42" y="92" width="226" height="5" rx="2.5" fill="#0d9488"/>
+  <rect x="46" y="110" width="218" height="22" rx="11" fill="#0f766e"/>
+  <text x="155.0" y="124.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">RECOMMENDED DEFAULT</text>
+  <text x="46.0" y="158.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">base</text>
+  <text x="46.0" y="176.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f766e" text-anchor="start">16.9M params · ModernBERT · MIT</text>
+  <text x="46.0" y="192.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#475569" text-anchor="start">Best balance · ~90% of apps</text>
+  <rect x="46" y="206" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54.0" y="219.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">DOWNLOAD</text>
+  <text x="54.0" y="234.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">59.6 MB</text>
+  <rect x="160" y="206" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="168.0" y="219.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">RAM (RUST)</text>
+  <text x="168.0" y="234.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">197 MB</text>
+  <rect x="46" y="248" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54.0" y="261.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">SPEED (1C)</text>
+  <text x="54.0" y="276.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">9.1 ms</text>
+  <rect x="160" y="248" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="168.0" y="261.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">THROUGHPUT</text>
+  <text x="168.0" y="276.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">279 docs/s</text>
+  <text x="46.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">PII Caught (mSpan)</text>
+  <text x="264.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">96.0%</text>
+  <rect x="46" y="319" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="46" y="319" width="209.2" height="8" rx="4" fill="#0d9488"/>
+  <text x="46.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">High-Risk Secrets</text>
+  <text x="264.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">99.3%</text>
+  <rect x="46" y="351" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="46" y="351" width="216.4" height="8" rx="4" fill="#059669"/>
+  <text x="46.0" y="378.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">Safe Tech Docs (H)</text>
+  <text x="264.0" y="378.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">96.0%</text>
+  <rect x="46" y="383" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="46" y="383" width="209.3" height="8" rx="4" fill="#0f766e"/>
+  <text x="46.0" y="409.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748b" text-anchor="start">100% tricky safe (C) · 81% G</text>
+  <text x="46.0" y="425.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">TheBoringDept/privacy-engine-base</text>
+  <rect x="300" y="92" width="250" height="344" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="312" y="92" width="226" height="5" rx="2.5" fill="#64748b"/>
+  <rect x="316" y="110" width="218" height="22" rx="11" fill="#e2e8f0"/>
+  <text x="425.0" y="124.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">TINY FOOTPRINT</text>
+  <text x="316.0" y="158.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">mini</text>
+  <text x="316.0" y="176.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#334155" text-anchor="start">13.5M params · ELECTRA · Apache-2.0</text>
+  <text x="316.0" y="192.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#475569" text-anchor="start">Edge devices, laptops &amp; small containers</text>
+  <rect x="316" y="206" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="324.0" y="219.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">DOWNLOAD</text>
+  <text x="324.0" y="234.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">14.3 MB</text>
+  <rect x="430" y="206" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="438.0" y="219.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">RAM (RUST)</text>
+  <text x="438.0" y="234.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">132 MB</text>
+  <rect x="316" y="248" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="324.0" y="261.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">SPEED (1C)</text>
+  <text x="324.0" y="276.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">16.2 ms</text>
+  <rect x="430" y="248" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="438.0" y="261.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">THROUGHPUT</text>
+  <text x="438.0" y="276.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">147 docs/s</text>
+  <text x="316.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">PII Caught (mSpan)</text>
+  <text x="534.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">96.2%</text>
+  <rect x="316" y="319" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="316" y="319" width="209.7" height="8" rx="4" fill="#0284c7"/>
+  <text x="316.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">High-Risk Secrets</text>
+  <text x="534.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">97.6%</text>
+  <rect x="316" y="351" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="316" y="351" width="212.8" height="8" rx="4" fill="#059669"/>
+  <text x="316.0" y="378.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">Safe Tech Docs (H)</text>
+  <text x="534.0" y="378.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">97.3%</text>
+  <rect x="316" y="383" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="316" y="383" width="212.2" height="8" rx="4" fill="#64748b"/>
+  <text x="316.0" y="409.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748b" text-anchor="start">100% tricky safe (C) · 82% G</text>
+  <text x="316.0" y="425.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">TheBoringDept/privacy-engine-mini</text>
+  <rect x="570" y="92" width="250" height="344" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="582" y="92" width="226" height="5" rx="2.5" fill="#64748b"/>
+  <rect x="586" y="110" width="218" height="22" rx="11" fill="#e2e8f0"/>
+  <text x="695.0" y="124.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">MAX RECALL &amp; SAFETY</text>
+  <text x="586.0" y="158.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">pro</text>
+  <text x="586.0" y="176.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#334155" text-anchor="start">32.1M params · ModernBERT · MIT</text>
+  <text x="586.0" y="192.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#475569" text-anchor="start">Highest accuracy &amp; org recall</text>
+  <rect x="586" y="206" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="594.0" y="219.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">DOWNLOAD</text>
+  <text x="594.0" y="234.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">102.2 MB</text>
+  <rect x="700" y="206" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="708.0" y="219.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">RAM (RUST)</text>
+  <text x="708.0" y="234.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">304 MB</text>
+  <rect x="586" y="248" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="594.0" y="261.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">SPEED (1C)</text>
+  <text x="594.0" y="276.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">24.6 ms</text>
+  <rect x="700" y="248" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="708.0" y="261.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">THROUGHPUT</text>
+  <text x="708.0" y="276.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">108 docs/s</text>
+  <text x="586.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">PII Caught (mSpan)</text>
+  <text x="804.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">96.7%</text>
+  <rect x="586" y="319" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="586" y="319" width="210.9" height="8" rx="4" fill="#0284c7"/>
+  <text x="586.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">High-Risk Secrets</text>
+  <text x="804.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">99.2%</text>
+  <rect x="586" y="351" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="586" y="351" width="216.2" height="8" rx="4" fill="#059669"/>
+  <text x="586.0" y="378.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">Safe Tech Docs (H)</text>
+  <text x="804.0" y="378.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">96.7%</text>
+  <rect x="586" y="383" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="586" y="383" width="210.7" height="8" rx="4" fill="#64748b"/>
+  <text x="586.0" y="409.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748b" text-anchor="start">0.06% FP chars (H) · 99.5% C</text>
+  <text x="586.0" y="425.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">TheBoringDept/privacy-engine-pro</text>
+  <rect x="840" y="92" width="250" height="344" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="852" y="92" width="226" height="5" rx="2.5" fill="#64748b"/>
+  <rect x="856" y="110" width="218" height="22" rx="11" fill="#e2e8f0"/>
+  <text x="965.0" y="124.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">FIREHOSE SPEED</text>
+  <text x="856.0" y="158.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">nano</text>
+  <text x="856.0" y="176.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#334155" text-anchor="start">3.5M params · Dilated CNN · Apache-2.0</text>
+  <text x="856.0" y="192.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#475569" text-anchor="start">High-volume logs &amp; telemetry streams</text>
+  <rect x="856" y="206" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="864.0" y="219.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">DOWNLOAD</text>
+  <text x="864.0" y="234.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">4.2 MB</text>
+  <rect x="970" y="206" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="978.0" y="219.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">RAM (RUST)</text>
+  <text x="978.0" y="234.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">100 MB</text>
+  <rect x="856" y="248" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="864.0" y="261.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">SPEED (1C)</text>
+  <text x="864.0" y="276.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">2.2 ms</text>
+  <rect x="970" y="248" width="104" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="978.0" y="261.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="start">THROUGHPUT</text>
+  <text x="978.0" y="276.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start">1,078 docs/s</text>
+  <text x="856.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">PII Caught (mSpan)</text>
+  <text x="1074.0" y="314.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">90.8%</text>
+  <rect x="856" y="319" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="856" y="319" width="197.9" height="8" rx="4" fill="#0284c7"/>
+  <text x="856.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">High-Risk Secrets</text>
+  <text x="1074.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">96.2%</text>
+  <rect x="856" y="351" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="856" y="351" width="209.7" height="8" rx="4" fill="#059669"/>
+  <text x="856.0" y="378.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">Safe Tech Docs (H)</text>
+  <text x="1074.0" y="378.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="end">88.3%</text>
+  <rect x="856" y="383" width="218" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="856" y="383" width="192.6" height="8" rx="4" fill="#64748b"/>
+  <text x="856.0" y="409.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748b" text-anchor="start">Custom CNN · Stage 2 cascade</text>
+  <text x="856.0" y="425.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">TheBoringDept/privacy-engine-nano</text>
+  <text x="560.0" y="456.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#64748b" text-anchor="middle">Speed, RAM, and PII Caught measured on standalone Rust CLI (4-core throughput on Panel A). Python ONNX INT8 achieves nearly identical accuracy with ~10–30% higher latency.</text>
+</svg>

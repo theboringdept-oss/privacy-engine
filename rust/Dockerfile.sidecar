@@ -1,0 +1,17 @@
+# syntax=docker/dockerfile:1
+FROM rust:1.85-bookworm AS builder
+WORKDIR /src
+COPY . .
+ENV CARGO_TARGET_DIR=/build/target
+RUN cargo build --profile release-cli --bin privacy-engine-server
+
+FROM debian:bookworm-slim AS runtime
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 --create-home privacy
+COPY --from=builder /build/target/release-cli/privacy-engine-server /usr/local/bin/privacy-engine-server
+USER privacy
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8080/health || exit 1
+ENTRYPOINT ["/usr/local/bin/privacy-engine-server"]
+CMD ["--bind", "0.0.0.0:8080", "--mode", "rules"]

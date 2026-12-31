@@ -1,0 +1,66 @@
+# Privacy Engine
+
+> Apache-2.0, CPU-first, fail-closed local privacy filter for AI / LLM apps and automation pipelines. Zero required Python dependencies, optional ONNX INT8 models (4.2-102.2 MB, zero PyTorch at runtime), optional Rust CLI / HTTP sidecar / PyO3 accelerator, and optional SQLite multi-call disclosure budgets.
+
+## Install
+
+- Core (Python 3.11+, stdlib + SQLite): `pip install -e .`
+- Recommended local ONNX INT8 CPU models: `pip install -e ".[onnx]"`
+- Optional extras: `.[yaml]`, `.[hf]`, `.[gliner]`, `.[presidio]`, `.[train]`
+
+## Pinned ONNX INT8 Models (Verified via SHA-256 in `hub.py`)
+
+- `base` (`16.9M`, default): `TheBoringDept/privacy-engine-base` — 59.6 MB, 9.1 ms Rust / 12.6 ms Py, 96.0% mSpan, 99.3% Rust / 99.4% Py mCrit
+- `mini` (`13.5M`, tiny footprint): `TheBoringDept/privacy-engine-mini` — 14.3 MB, 131.9 MB Rust RSS, 96.2% mSpan, 97.3% Panel H clean
+- `pro` (`32.1M`, max recall): `TheBoringDept/privacy-engine-pro` — 102.2 MB, 96.7% mSpan, 99.2% Rust / 99.4% Py mCrit, 0.06% H FP char
+- `nano` (`3.5M`, firehose CNN): `TheBoringDept/privacy-engine-nano` — 4.2 MB, 2.2 ms Rust, 1,078 docs/s on 4 CPU cores, 90.8% mSpan
+- Legacy names (`base-ettin-17m-v3-i8`, `base-electra-v3-i8`, `base-ettin-32m-v2-i8`, `nano-v4-i8`) resolve via `MODEL_ALIASES`.
+
+## Core Python API
+
+- `PrivacyEngine(policy=..., model="rules" | "<shortcut>" | "<local_dir>")`
+  - `.protect(text) -> Protected` (`.allowed`, `.require()`, `.session.close()`, `.audit`)
+  - `.protect_batch(texts)`, `.protect_dict(payload)`, `.protect_json(...)`, `.protect_table(...)`, `.protect_prompt(...)`
+- `LLMGuard(...)` / `AsyncLLMGuard(...)`: `.protect_messages(messages)`, `.restore_text(text, receipt=...)`, `.stream_restore(chunks, receipt=...)`
+- `PrivacyASGIMiddleware(app, engine=engine, paths=[...])`: masks `application/json` bodies on `POST`/`PUT`/`PATCH`; add **last** in Starlette/FastAPI so it runs **first** before logging/Sentry/APM; stores session at `scope["state"]["privacy"]` (never log or cache) and closes on request end.
+- `privacy_engine.disclosure`: `ActionBudgetGate`, `ActionBudgetPolicy`, `Journal` (crash-safe SQLite WAL cross-call shared-audience budget ledger).
+- Opt-in regional packs: `regions=["us", "uk", "eu", "sg"]` (default `regions=()` global English first).
+
+## Rust HTTP Sidecar Endpoints (`privacy-engine-server`)
+
+- `GET /health`: liveness status, active mode, version
+- `POST /v1/protect`: protect single text with optional `session_id`
+- `POST /v1/protect/batch`: batch protect via `rayon` or `detect_batch`
+- `POST /v1/messages/protect`: protect chat messages sharing a `session_id`
+- `POST /v1/restore`: restore `text` or streaming `chunks` (`404` if missing/expired)
+- `DELETE /v1/sessions/{session_id}`: immediately delete a session's in-memory vault
+- `POST /v1/budget/execute`: atomic SQLite WAL Layer 2 budget reservation + commit
+- Flags: `--bind`, `--mode rules|onnx|cascade`, `--model`, `--nano`, `--transformer`, `--session-ttl-secs` (default `900`; `0` disables idle expiry), `--budget-db`, `--budget-policy`
+
+## Security Invariants
+
+- Fail closed: missing/tampered models raise `ModelUnavailable`; residual PII blocks outbound send.
+- Never silently fall back to rules or raw text.
+- English-only, text-only (extract PDFs/OCR/audio before passing text).
+- Not a legal compliance certificate (GDPR/HIPAA/SOC 2/PDPA) or differential-privacy guarantee.
+
+## Documentation
+
+- [README.md](README.md): Overview, benchmarks, quickstart, and placement guide (`Where to place the engine`)
+- [AGENTS.md](AGENTS.md): Agent/contributor map, invariants, and test commands
+- [CLAUDE.md](CLAUDE.md): Short quick reference for coding agents
+- [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): Plain-English architecture, components, and ONNX INT8 guide
+- [docs/COVERAGE_AND_LIMITS.md](docs/COVERAGE_AND_LIMITS.md): 35-category taxonomy, tier matrix, regional packs, surfaces & known limits
+- [docs/USE_CASES.md](docs/USE_CASES.md): Role recommendations and copy-paste adoption recipes (`LLMGuard(model="base")`, `python -m privacy_engine verify`)
+- [docs/DATASETS_AND_PROVENANCE.md](docs/DATASETS_AND_PROVENANCE.md): Training/eval datasets, licenses, SHAs, and anti-leakage checks
+- [benchmarks/RESULTS.md](benchmarks/RESULTS.md): Full 8-panel A-H benchmark tables (19 live systems), OOD4 column & competitor catalog
+- [benchmarks/m3max_external_8panel.json](benchmarks/m3max_external_8panel.json): Verified Apple M3 Max 8-panel results for 7 external competitors
+- [benchmarks/pending_competitors.json](benchmarks/pending_competitors.json): Pinned specs used to run the 7 external competitors
+- [rust/README.md](rust/README.md): Rust core, CLI, sidecar, Docker, and Criterion profiling notes
+- [training/README.md](training/README.md): Reproducible training, calibration, QAT quantization, and ONNX export
+- [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md): Empirical privacy design lessons
+- [CONTRIBUTING.md](CONTRIBUTING.md): Contributor workflow, invariants, and Apache-2.0 inbound=outbound terms
+- [SECURITY.md](SECURITY.md): Private vulnerability reporting and security scope
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): Contributor Covenant v2.1 community standards
+- [CHANGELOG.md](CHANGELOG.md): Release history and notable changes
+- `.github/`: `CODEOWNERS`, `dependabot.yml`, PR template, YAML Issue Forms, and SHA-pinned CI workflow

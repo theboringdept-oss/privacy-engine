@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/privacy-engine-core",
+    "crates/privacy-engine-cli",
+    "crates/privacy-engine-py",
+    "crates/privacy-engine-server",
+]
+
+[workspace.package]
+version = "0.3.0-alpha.1"
+edition = "2021"
+license = "Apache-2.0"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+
+[profile.release-cli]
+inherits = "release"
+panic = "abort"
+strip = true
