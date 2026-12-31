@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" role="img" aria-label="How Privacy Engine Components Fit Together">
+  <title>How Privacy Engine Components Fit Together</title>
+  <desc>Four-tier component map showing app entry points (Python SDK, LLMGuard, ASGI middleware, Rust CLI and sidecar), the local CPU protection pipeline, optional vault/Rust/budget layers, and SHA-256 verified local assets.</desc>
+  <defs>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="1118.5" height="688.5" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36.0" y="42.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#0f172a" text-anchor="start">How Privacy Engine Components Fit Together</text>
+  <text x="36.0" y="66.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Everything runs locally inside your app or sidecar — swap detectors, turn on Rust speed, or add cross-call budgets as you grow.</text>
+  <rect x="28" y="88" width="1064" height="118" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="46" y="102" width="270" height="22" rx="11" fill="#0f766e"/>
+  <text x="181.0" y="117.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle">TIER 1  ·  HOW YOUR APP CALLS IT</text>
+  <text x="1070.0" y="117.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#64748b" text-anchor="end">Pick Python SDK, middleware, CLI, or HTTP sidecar</text>
+  <rect x="48" y="132" width="244" height="62" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="58" y="132" width="224" height="3.5" rx="1.8" fill="#0d9488"/>
+  <text x="62.0" y="155.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a" text-anchor="start">PrivacyEngine</text>
+  <text x="62.0" y="174.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#475569" text-anchor="start">protect(), protect_batch(),</text>
+  <text x="62.0" y="188.2" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#475569" text-anchor="start">JSON, dicts &amp; tables</text>
+  <rect x="308" y="132" width="244" height="62" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="318" y="132" width="224" height="3.5" rx="1.8" fill="#0d9488"/>
+  <text x="322.0" y="155.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a" text-anchor="start">LLMGuard / AsyncLLMGuard</text>
+  <text x="322.0" y="174.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#475569" text-anchor="start">Chat messages, tool calls &amp;</text>
+  <text x="322.0" y="188.2" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#475569" text-anchor="start">streaming-safe restore</text>
+  <rect x="568" y="132" width="244" height="62" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="578" y="132" width="224" height="3.5" rx="1.8" fill="#0d9488"/>
+  <text x="582.0" y="155.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a" text-anchor="start">PrivacyASGIMiddleware</text>
+  <text x="582.0" y="174.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#475569" text-anchor="start">Zero-dep FastAPI / Starlette</text>
+  <text x="582.0" y="188.2" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#475569" text-anchor="start">JSON request protection</text>
+  <rect x="828" y="132" width="244" height="62" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="838" y="132" width="224" height="3.5" rx="1.8" fill="#0d9488"/>
+  <text x="842.0" y="155.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a" text-anchor="start">Rust CLI &amp; HTTP Sidecar</text>
+  <text x="842.0" y="174.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#475569" text-anchor="start">privacy-engine-rs &amp; server</text>
+  <text x="842.0" y="188.2" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#475569" text-anchor="start">(axum 0.8 + SQLite WAL)</text>
+  <line x1="170" y1="206" x2="170" y2="226" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <line x1="430" y1="206" x2="430" y2="226" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <line x1="690" y1="206" x2="690" y2="226" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <line x1="950" y1="206" x2="950" y2="226" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <rect x="28" y="228" width="1064" height="146" rx="15" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3"/>
+  <rect x="46" y="242" width="320" height="22" rx="11" fill="#0f766e"/>
+  <text x="206.0" y="257.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle">TIER 2  ·  LOCAL CPU PROTECTION PIPELINE</text>
+  <text x="1070.0" y="257.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#115e59" text-anchor="end">100% offline during scanning · Zero PyTorch for ONNX INT8</text>
+  <rect x="48" y="274" width="238" height="86" rx="11" fill="#ffffff" stroke="#99f6e4" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="58" y="274" width="218" height="3.5" rx="1.8" fill="#0d9488"/>
+  <text x="62.0" y="297.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a" text-anchor="start">1. Normalizer</text>
+  <text x="62.0" y="316.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">normalize.py</text>
+  <text x="62.0" y="331.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">Flattens look-alike letters &amp;</text>
+  <text x="62.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">hidden chars; keeps offsets.</text>
+  <rect x="310" y="274" width="238" height="86" rx="11" fill="#ffffff" stroke="#99f6e4" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="320" y="274" width="218" height="3.5" rx="1.8" fill="#0d9488"/>
+  <text x="324.0" y="297.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a" text-anchor="start">2. Hybrid Detector</text>
+  <text x="324.0" y="316.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">recognise.py · detectors/</text>
+  <text x="324.0" y="331.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">Checksums + us/uk/eu/sg packs</text>
+  <text x="324.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">+ ONNX INT8 or HF/GLiNER.</text>
+  <rect x="572" y="274" width="238" height="86" rx="11" fill="#ffffff" stroke="#99f6e4" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="582" y="274" width="218" height="3.5" rx="1.8" fill="#0d9488"/>
+  <text x="586.0" y="297.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a" text-anchor="start">3. Policy &amp; Conflicts</text>
+  <text x="586.0" y="316.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">policy.py</text>
+  <text x="586.0" y="331.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">Applies llm / redact / strict</text>
+  <text x="586.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">preset &amp; overlap rules.</text>
+  <rect x="834" y="274" width="238" height="86" rx="11" fill="#ffffff" stroke="#99f6e4" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="844" y="274" width="218" height="3.5" rx="1.8" fill="#0d9488"/>
+  <text x="848.0" y="297.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a" text-anchor="start">4. Residual Safety Gate</text>
+  <text x="848.0" y="316.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">engine.py</text>
+  <text x="848.0" y="331.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">Re-scans final output; blocks</text>
+  <text x="848.0" y="346.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">if residual PII is caught.</text>
+  <line x1="286" y1="317" x2="308" y2="317" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <line x1="548" y1="317" x2="570" y2="317" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <line x1="810" y1="317" x2="832" y2="317" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <line x1="210" y1="374" x2="210" y2="394" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="560" y1="374" x2="560" y2="394" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="910" y1="374" x2="910" y2="394" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="28" y="396" width="1064" height="128" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="46" y="410" width="372" height="22" rx="11" fill="#334155"/>
+  <text x="232.0" y="425.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle">TIER 3  ·  OPTIONAL SAFETY, SPEED &amp; BUDGET LAYERS</text>
+  <text x="1070.0" y="425.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#64748b" text-anchor="end">Enable only what your workload needs</text>
+  <rect x="48" y="440" width="324" height="72" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="58" y="440" width="304" height="3.5" rx="1.8" fill="#059669"/>
+  <text x="62.0" y="463.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#065f46" text-anchor="start">RAM Session Vault &amp; Restore</text>
+  <text x="62.0" y="482.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#047857" text-anchor="start">Random [[pe:...]] tokens scoped per chat.</text>
+  <text x="62.0" y="497.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#047857" text-anchor="start">Cleared on close, TTL, or DELETE.</text>
+  <rect x="398" y="440" width="324" height="72" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="408" y="440" width="304" height="3.5" rx="1.8" fill="#0284c7"/>
+  <text x="412.0" y="463.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#0c4a6e" text-anchor="start">Optional Rust Core &amp; PyO3</text>
+  <text x="412.0" y="482.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#1e40af" text-anchor="start">SIMD DFA rules, zero-copy ONNX &amp; 3-stage</text>
+  <text x="412.0" y="497.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#1e40af" text-anchor="start">Cascade (up to 1,078 docs/s on 4 cores).</text>
+  <rect x="748" y="440" width="324" height="72" rx="11" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <rect x="758" y="440" width="304" height="3.5" rx="1.8" fill="#b45309"/>
+  <text x="762.0" y="463.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#78350f" text-anchor="start">Layer 2 Budget Ledger (Optional)</text>
+  <text x="762.0" y="482.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#92400e" text-anchor="start">ActionBudgetGate + SQLite WAL tracks</text>
+  <text x="762.0" y="497.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#92400e" text-anchor="start">cumulative leaks per shared audience.</text>
+  <line x1="319" y1="524" x2="319" y2="544" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="841" y1="524" x2="841" y2="544" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="28" y="546" width="1064" height="100" rx="15" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="46" y="560" width="398" height="22" rx="11" fill="#475569"/>
+  <text x="245.0" y="575.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle">TIER 4  ·  VERIFIED LOCAL ASSETS &amp; PLUGGABLE ADAPTERS</text>
+  <text x="1070.0" y="575.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#475569" text-anchor="end">Zero downloads on scan · SHA-256 verified before load</text>
+  <rect x="48" y="589" width="542" height="44" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="62.0" y="608.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="start">hub.py SHA-256 Pinned ONNX INT8 Models (Local Cache)</text>
+  <text x="62.0" y="624.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="400" fill="#0f766e" text-anchor="start">4.2–102.2 MB · TheBoringDept: base (17M), mini (14M), pro (32M), nano (3.5M)</text>
+  <rect x="610" y="589" width="462" height="44" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="624.0" y="608.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="start">Local Policy Files &amp; Optional External Adapters</text>
+  <text x="624.0" y="624.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#475569" text-anchor="start">Zero-dep JSON default · Optional YAML, HF, GLiNER &amp; Presidio extras</text>
+  <text x="560.0" y="669.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="500" fill="#475569" text-anchor="middle">Fail-closed boundary: missing, symlinked, or SHA-256-mismatched models raise ModelUnavailable — never silently downgrading to rules or raw text.</text>
+</svg>

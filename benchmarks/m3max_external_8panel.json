@@ -1,0 +1,157 @@
+{
+  "provenance": {
+    "hardware": "Apple M3 Max CPU (macOS 26.6.2, 128 GB unified memory, Python 3.12.3)",
+    "staging_commit": "783c2b6c87863f16872ad9ca9ecd4dec448ebd34",
+    "dataset_repo": "TheBoringDept/privacy-engine-eval-v0.3",
+    "dataset_sha": "c04e1535f9d7d343b611977d5aee7614442ed8aa",
+    "docs": 2585,
+    "gold_spans": 9677,
+    "sha256_verified": true,
+    "main_env": {
+      "torch": "2.16.0",
+      "transformers": "5.27.1",
+      "agnost_pii": "0.5.2",
+      "huggingface_hub": "2.9.0"
+    },
+    "gliner_env": {
+      "torch": "2.16.0",
+      "transformers": "5.27.1",
+      "gliner": "0.2.31",
+      "gliner2": "2.2.2",
+      "protobuf": "7.37.1"
+    },
+    "notes": [
+      "Each model ran in its own fresh process; p50 values measure process CPU time.",
+      "Peak RSS is in MiB after correcting for macOS reporting bytes.",
+      "OpenMP threads were pinned to each system's configured thread count and tokenizer parallelism was disabled.",
+      "mSpan averages released-span coverage across the five PII panels (A, B, D, E, F).",
+      "mCrit averages critical-span coverage over PII panels with critical labels.",
+      "C / G / H Safe is the percentage of documents each clean panel returned unchanged.",
+      "openai-privacy-filter used the Transformers token-classification pipeline with aggregation_strategy='simple'.",
+      "llmfusion-gliner-multi-pii-v1 evaluates its urchade/gliner_multi_pii-v1 sidecar with the five labels in pending_competitors.json; SentencePiece conversion used protobuf 7.37.1.",
+      "nvidia-gliner-pii and llmfusion-gliner-multi-pii-v1 logged truncation at their 384-token limit while scoring used full document annotations.",
+      "dataanonymiser-dare-gated was evaluated under optional non-commercial CC BY-NC 4.0 terms."
+    ]
+  },
+  "systems": [
+    {
+      "name": "openai-privacy-filter",
+      "display_name": "OpenAI Privacy Filter",
+      "repo": "openai/privacy-filter",
+      "license": "Apache-2.0",
+      "peak_rss_mib": 3691.5,
+      "macro": {
+        "pii_span_cov_rel": 0.761,
+        "pii_crit_cov_all": 0.852
+      },
+      "panels": {
+        "panel_a": {"cpu_p50_ms": 902.8},
+        "panel_c": {"clean_unchanged_rate": 0.985},
+        "panel_g": {"clean_unchanged_rate": 0.758},
+        "panel_h": {"clean_unchanged_rate": 0.997, "cpu_p50_ms": 569.9}
+      }
+    },
+    {
+      "name": "agnost-pii-pkg",
+      "display_name": "Agnost PII",
+      "repo": "AgnostAI/agnost-pii",
+      "license": "MIT",
+      "peak_rss_mib": 738.7,
+      "macro": {
+        "pii_span_cov_rel": 0.754,
+        "pii_crit_cov_all": 0.920
+      },
+      "panels": {
+        "panel_a": {"cpu_p50_ms": 11.0},
+        "panel_c": {"clean_unchanged_rate": 1.000},
+        "panel_g": {"clean_unchanged_rate": 0.916},
+        "panel_h": {"clean_unchanged_rate": 1.000, "cpu_p50_ms": 6.5}
+      }
+    },
+    {
+      "name": "rizzo-pii-0.3b-it",
+      "display_name": "Rizzo-PII 0.3B",
+      "repo": "rizzoaiacademy/rizzo-pii-0.3B",
+      "license": "MIT",
+      "peak_rss_mib": 1500.9,
+      "macro": {
+        "pii_span_cov_rel": 0.793,
+        "pii_crit_cov_all": 0.786
+      },
+      "panels": {
+        "panel_a": {"cpu_p50_ms": 97.2},
+        "panel_c": {"clean_unchanged_rate": 0.940},
+        "panel_g": {"clean_unchanged_rate": 0.663},
+        "panel_h": {"clean_unchanged_rate": 0.960, "cpu_p50_ms": 46.8}
+      }
+    },
+    {
+      "name": "dataanonymiser-dare-gated",
+      "display_name": "DataAnonymiser DARE",
+      "repo": "DataAnonymiser/DARE",
+      "license": "CC BY-NC 4.0",
+      "peak_rss_mib": 1738.8,
+      "macro": {
+        "pii_span_cov_rel": 0.983,
+        "pii_crit_cov_all": 0.996
+      },
+      "panels": {
+        "panel_a": {"cpu_p50_ms": 98.0},
+        "panel_c": {"clean_unchanged_rate": 0.475},
+        "panel_g": {"clean_unchanged_rate": 0.442},
+        "panel_h": {"clean_unchanged_rate": 0.920, "cpu_p50_ms": 51.2}
+      }
+    },
+    {
+      "name": "nvidia-gliner-pii",
+      "display_name": "NVIDIA GLiNER-PII",
+      "repo": "nvidia/gliner-PII",
+      "license": "NVIDIA Open Model",
+      "peak_rss_mib": 4762.3,
+      "macro": {
+        "pii_span_cov_rel": 0.884,
+        "pii_crit_cov_all": 0.890
+      },
+      "panels": {
+        "panel_a": {"cpu_p50_ms": 552.0},
+        "panel_c": {"clean_unchanged_rate": 0.040},
+        "panel_g": {"clean_unchanged_rate": 0.474},
+        "panel_h": {"clean_unchanged_rate": 0.797, "cpu_p50_ms": 428.7}
+      }
+    },
+    {
+      "name": "fastino-gliner2-pii-multi",
+      "display_name": "Fastino GLiNER2",
+      "repo": "fastino/gliner2-privacy-filter-PII-multi",
+      "license": "Apache-2.0",
+      "peak_rss_mib": 4448.7,
+      "macro": {
+        "pii_span_cov_rel": 0.751,
+        "pii_crit_cov_all": 0.720
+      },
+      "panels": {
+        "panel_a": {"cpu_p50_ms": 241.5},
+        "panel_c": {"clean_unchanged_rate": 0.370},
+        "panel_g": {"clean_unchanged_rate": 0.600},
+        "panel_h": {"clean_unchanged_rate": 0.647, "cpu_p50_ms": 155.8}
+      }
+    },
+    {
+      "name": "llmfusion-gliner-multi-pii-v1",
+      "display_name": "LLMFusion GLiNER Sidecar",
+      "repo": "urchade/gliner_multi_pii-v1",
+      "license": "Apache-2.0",
+      "peak_rss_mib": 3559.1,
+      "macro": {
+        "pii_span_cov_rel": 0.542,
+        "pii_crit_cov_all": 0.096
+      },
+      "panels": {
+        "panel_a": {"cpu_p50_ms": 146.3},
+        "panel_c": {"clean_unchanged_rate": 0.085},
+        "panel_g": {"clean_unchanged_rate": 0.579},
+        "panel_h": {"clean_unchanged_rate": 0.573, "cpu_p50_ms": 77.5}
+      }
+    }
+  ]
+}

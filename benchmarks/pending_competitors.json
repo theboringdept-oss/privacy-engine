@@ -1,0 +1,68 @@
+[
+  {
+    "name": "openai-privacy-filter",
+    "kind": "openai_privacy_filter",
+    "model_id": "openai/privacy-filter",
+    "revision": "7ffa9a043d54d1be65afb281eddf0ffbe629385b",
+    "threads": 4
+  },
+  {
+    "name": "nvidia-gliner-pii",
+    "kind": "gliner",
+    "model_id": "nvidia/gliner-PII",
+    "revision": "bd23e8ef4425fd04e34c5204ab49ffaa706eae79",
+    "threshold": 0.4,
+    "threads": 4,
+    "labels": [
+      "person", "first name", "last name", "email", "phone number",
+      "street address", "city", "state", "postcode", "date of birth",
+      "social security number", "tax id", "national id", "passport number",
+      "driver license", "bank account number", "credit card number", "cvv",
+      "iban", "swift bic", "api key", "password", "username", "ip address",
+      "url", "company name", "organization", "employee id", "medical record number"
+    ]
+  },
+  {
+    "name": "fastino-gliner2-pii-multi",
+    "kind": "gliner2",
+    "model_id": "fastino/gliner2-privacy-filter-PII-multi",
+    "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+    "threshold": 0.4,
+    "threads": 4,
+    "labels": [
+      "person", "email", "phone number", "address", "date of birth",
+      "ssn", "tax id", "national id", "passport", "driver license",
+      "bank account", "credit card", "iban", "api key", "password",
+      "username", "ip address", "url", "organization", "employee id"
+    ]
+  },
+  {
+    "name": "agnost-pii-pkg",
+    "kind": "agnost_pii",
+    "threads": 1
+  },
+  {
+    "name": "rizzo-pii-0.3b-it",
+    "kind": "hf_ner",
+    "model_id": "rizzoaiacademy/rizzo-pii-0.3B",
+    "revision": "c21b36ac2784f837737a408be9f5273ea48847e4",
+    "threads": 4
+  },
+  {
+    "name": "dataanonymiser-dare-gated",
+    "kind": "dare",
+    "model_id": "DataAnonymiser/DARE",
+    "revision": "09039ccd3602713e52c6b550cf5e59967b1ba7cf",
+    "threshold": 0.175,
+    "threads": 4
+  },
+  {
+    "name": "llmfusion-gliner-multi-pii-v1",
+    "kind": "gliner",
+    "model_id": "urchade/gliner_multi_pii-v1",
+    "revision": "1fcf13e85f4eef5394e1fcd406cf2ca9ea82351d",
+    "threshold": 0.4,
+    "threads": 1,
+    "labels": ["person", "address", "organization", "phone number", "email"]
+  }
+]
