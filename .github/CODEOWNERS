@@ -1,0 +1,11 @@
+# Require maintainer review on all changes.
+* @anieyrudh
+
+# Security-critical paths (explicitly highlighted for clarity):
+/.github/ @anieyrudh
+/src/privacy_engine/hub.py @anieyrudh
+/rust/ @anieyrudh
+/pyproject.toml @anieyrudh
+/SECURITY.md @anieyrudh
+/LICENSE @anieyrudh
+/NOTICE @anieyrudh

@@ -1,0 +1,231 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "ci-${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package (zero required deps)
+        run: pip install -e .
+      - name: Run unit tests (default)
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -B -m unittest discover -s tests -q
+      - name: Run unit tests (pure Python parity)
+        env:
+          PRIVACY_ENGINE_NO_RUST: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -B -m unittest discover -s tests -q
+      - name: Run examples
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          for ex in examples/*.py; do
+            echo "Running $ex"
+            python -B "$ex" >/dev/null
+          done
+      - name: Syntax-check training and benchmark scripts
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -B -m py_compile training/*.py benchmarks/*.py
+
+  rust-core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: rust
+      - name: Test privacy-engine-core (all features)
+        run: cargo test --manifest-path rust/Cargo.toml -p privacy-engine-core --features sqlite,onnx
+      - name: Test privacy-engine-server
+        run: cargo test --manifest-path rust/Cargo.toml -p privacy-engine-server
+
+  security-and-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Check binary weights, hub invariants, JSON, Markdown, and secrets
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python -B - <<'PY'
+          import json
+          import pathlib
+          import re
+          import subprocess
+          import sys
+
+          # 1. Disallow committed binary weights and archives
+          bad_exts = (
+              ".onnx", ".pt", ".pth", ".bin", ".safetensors", ".npz",
+              ".whl", ".so", ".dylib", ".dll", ".tar.gz", ".zip",
+          )
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          bad_bins = [f for f in tracked if f.lower().endswith(bad_exts)]
+          if bad_bins:
+              print("ERROR: Disallowed binary/archive files tracked in git:", bad_bins)
+              sys.exit(1)
+
+          # 2. Verify hub.py registry security invariants
+          sys.path.insert(0, "src")
+          from privacy_engine.hub import MODEL_ALIASES, MODEL_REGISTRY
+          hex64 = re.compile(r"^[0-9a-f]{64}$")
+          for key, spec in MODEL_REGISTRY.items():
+              sha_map = dict(spec.file_sha256)
+              if spec.base_url:
+                  if not spec.base_url.startswith("https://"):
+                      print(f"ERROR: Non-HTTPS base_url for {key}: {spec.base_url}")
+                      sys.exit(1)
+                  if not isinstance(spec.manifest_sha256, str) or not hex64.match(spec.manifest_sha256):
+                      print(f"ERROR: Downloadable model {key} missing valid manifest_sha256")
+                      sys.exit(1)
+                  for req_file in spec.files:
+                      if req_file != "model.json" and req_file not in sha_map:
+                          print(f"ERROR: Downloadable model {key} missing SHA-256 pin for {req_file}")
+                          sys.exit(1)
+              elif spec.manifest_sha256 is not None and (
+                  not isinstance(spec.manifest_sha256, str) or not hex64.match(spec.manifest_sha256)
+              ):
+                  print(f"ERROR: Invalid manifest_sha256 for {key}")
+                  sys.exit(1)
+              for fname, digest in spec.file_sha256:
+                  if not isinstance(digest, str) or not hex64.match(digest):
+                      print(f"ERROR: Invalid file_sha256 for {key}/{fname}")
+                      sys.exit(1)
+          for alias, target in MODEL_ALIASES.items():
+              if target not in MODEL_REGISTRY:
+                  print(f"ERROR: Alias {alias!r} points to unknown model {target!r}")
+                  sys.exit(1)
+
+          # 3. Validate benchmarks/*.json
+          for jf in sorted(pathlib.Path("benchmarks").glob("*.json")):
+              json.loads(jf.read_text(encoding="utf-8"))
+
+          # 4. Validate Markdown tables, relative links, and heading anchors
+          root = pathlib.Path(".")
+          def slugify(heading: str) -> str:
+              s = heading.strip().lower()
+              s = re.sub(r"`", "", s)
+              s = re.sub(r"[^\w\s-]", "", s)
+              return re.sub(r" ", "-", s)
+
+          md_files = [pathlib.Path(f) for f in tracked if f.endswith(".md")]
+          headings = {}
+          for p in md_files:
+              hs = set()
+              in_code = False
+              for line in p.read_text(encoding="utf-8").splitlines():
+                  if line.strip().startswith("```"):
+                      in_code = not in_code
+                  if in_code:
+                      continue
+                  m = re.match(r"^#{1,6}\s+(.*)$", line)
+                  if m:
+                      hs.add(slugify(m.group(1)))
+              headings[p.resolve()] = hs
+
+          table_mismatches = []
+          broken_links = []
+          link_re = re.compile(r"!\[[^\]]*\]\(([^)]+)\)|\[[^\]]+\]\(([^)]+)\)")
+          for p in md_files:
+              lines = p.read_text(encoding="utf-8").splitlines()
+              in_code = False
+              for i in range(len(lines) - 1):
+                  if lines[i].strip().startswith("```"):
+                      in_code = not in_code
+                  if in_code:
+                      continue
+                  cur, nxt = lines[i].strip(), lines[i + 1].strip()
+                  if cur.startswith("|") and cur.endswith("|") and nxt.startswith("|") and nxt.endswith("|"):
+                      if re.match(r"^\|[\s:\-|]+\|$", nxt):
+                          h_cols = len(cur.strip("|").split("|"))
+                          s_cols = len(nxt.strip("|").split("|"))
+                          if h_cols != s_cols:
+                              table_mismatches.append((str(p), i + 1, h_cols, s_cols))
+                          j = i + 2
+                          while j < len(lines) and lines[j].strip().startswith("|") and lines[j].strip().endswith("|"):
+                              row = lines[j].strip().replace("\\|", "PIPE")
+                              b_cols = len(row.strip("|").split("|"))
+                              if b_cols != h_cols:
+                                  table_mismatches.append((str(p), j + 1, h_cols, b_cols))
+                              j += 1
+
+              txt = re.sub(r"```.*?```", "", p.read_text(encoding="utf-8"), flags=re.S)
+              for m in link_re.finditer(txt):
+                  target = (m.group(1) or m.group(2)).strip()
+                  if not target or target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  if "#" in target:
+                      fpath, anchor = target.split("#", 1)
+                      dest = (p.parent / fpath).resolve() if fpath else p.resolve()
+                      if fpath and not dest.exists():
+                          broken_links.append((str(p), target, "missing file"))
+                      elif dest in headings and anchor and anchor not in headings[dest]:
+                          broken_links.append((str(p), target, "missing anchor"))
+                  else:
+                      if not (p.parent / target).resolve().exists():
+                          broken_links.append((str(p), target, "missing file"))
+
+          if table_mismatches:
+              print("ERROR: Markdown table column mismatches:", table_mismatches)
+              sys.exit(1)
+          if broken_links:
+              print("ERROR: Broken Markdown links/anchors:", broken_links)
+              sys.exit(1)
+
+          # 5. Scan tracked text files for leaked secret prefixes or private references
+          secret_patterns = [
+              "hf" + "_[A-Za-z0-9]{20,}",
+              "ghp" + "_[A-Za-z0-9]{20,}",
+              "github_pat" + "_[A-Za-z0-9_]{20,}",
+              "-----BEGIN (?:RSA |EC |OPENSSH )?" + "PRIVATE KEY-----",
+          ]
+          private_refs = [
+              "research/" + "full-privacy-engine-archive",
+              "DECISION" + ".md",
+              "engine/" + "private",
+              "PRIOR-" + "RESEARCH.md",
+          ]
+          scan_re = re.compile("|".join(secret_patterns + [re.escape(x) for x in private_refs]))
+          hits = []
+          for f in tracked:
+              p = root / f
+              if not p.is_file() or p.suffix.lower() in {".png", ".svg", ".jpg", ".jpeg", ".gif", ".ico"}:
+                  continue
+              try:
+                  content = p.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for idx, line in enumerate(content.splitlines(), 1):
+                  m = scan_re.search(line)
+                  if m:
+                      hits.append((f, idx, m.group(0)))
+          if hits:
+              print("ERROR: Secret or private-reference hits:", hits)
+              sys.exit(1)
+
+          print(f"OK: {len(tracked)} tracked files, {len(MODEL_REGISTRY)} models, {len(MODEL_ALIASES)} aliases, {len(md_files)} markdown docs checked.")
+          PY

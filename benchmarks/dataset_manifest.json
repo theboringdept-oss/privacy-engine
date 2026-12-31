@@ -1,0 +1,222 @@
+{
+  "suite": "privacy-engine-eval-v0.3",
+  "version": "0.3.0a1",
+  "total_docs": 2585,
+  "total_gold_spans": 9677,
+  "hf_dataset_repo": "TheBoringDept/privacy-engine-eval-v0.3",
+  "hf_dataset_commit_sha": "c04e1535f9d7d343b611977d5aee7614442ed8aa",
+  "known_disclosures": [
+    "gravitee-io/bert-small-pii-detection published training mix includes gretelai/synthetic_pii_finance_multilingual (Panel B source, excluded from Privacy Engine training).",
+    "panel_d_hard.jsonl and panel_g_real_clean.jsonl share 12 exact hard-negative rows by SHA-256.",
+    "All Panel A-H SHA-256 digests and MinHash LSH near-duplicates (threshold=0.75) were excluded from Privacy Engine Phase 5/5.5 training splits."
+  ],
+  "training_sources": [
+    {
+      "id": "ai4privacy/pii-masking-openpii-1.5m",
+      "revision": "a785eb528e28be2693c3718a27e066970de5dadb",
+      "license": "CC BY 4.0 (declared)",
+      "split": "en train"
+    },
+    {
+      "id": "nvidia/Nemotron-PII",
+      "revision": "b70ffaf5ff39e079776134c5bf4381f00a9fd1ed",
+      "license": "CC BY 4.0",
+      "split": "train"
+    },
+    {
+      "id": "gretelai/gretel-pii-masking-en-v1",
+      "revision": "e06eb1499ca8d54470f085021cd8e54f9efac7fd",
+      "license": "Apache-2.0",
+      "split": "train"
+    },
+    {
+      "id": "gravitee-io/pii-detection-dataset",
+      "revision": "c90469d2e6033ae0d94eccb17f9da15ad5d67b0f",
+      "license": "Apache-2.0",
+      "split": "kiji, urchade, privy only (gretelai finance excluded)"
+    },
+    {
+      "id": "Tamarillo/agent-pii-secrets-2026",
+      "revision": "6aff3d2484475f14b6cbb633308b083153d1a5e4",
+      "license": "Apache-2.0",
+      "split": "qwen3 train (Phi-4 OOD test held out in Panel F)"
+    },
+    {
+      "id": "perplexity-ai/PII-TRACE",
+      "revision": "1c3eb67bbd43e8571b4433a9d3d76271f9970eb9",
+      "license": "MIT",
+      "split": "train"
+    },
+    {
+      "id": "HuggingFaceTB/cosmopedia-100k",
+      "revision": "8fdb6dada238c1d46dd8cf61da2fb4f9c36f654d",
+      "license": "Apache-2.0",
+      "split": "screened benign prose"
+    },
+    {
+      "id": "real_clean_prose_docs",
+      "revision": "fetched-2026-12-31",
+      "license": "PSF-2.0 / MIT / Apache-2.0 / BSD-3-Clause / IETF RFCs",
+      "split": "5,067 screened train docs (disjoint from Panel H)"
+    },
+    {
+      "id": "synthetic_clean_and_hard_negatives",
+      "revision": "training/data.py",
+      "license": "Apache-2.0",
+      "split": "disjoint from Panel C"
+    }
+  ],
+  "excluded_from_training": [
+    "gretelai/synthetic_pii_finance_multilingual (reserved for Panel B)",
+    "CC BY-NC / CC BY-NC-ND PII corpora",
+    "cisco_0 parquet (missing person/organisation labels)",
+    "Panel H sources: pallets/flask, scikit-learn, holdout RFCs, holdout Python stdlib pages"
+  ],
+  "panels": [
+    {
+      "id": "panel_a",
+      "file": "panels/panel_a_indist.jsonl",
+      "role": "In-distribution held-out",
+      "docs": 500,
+      "gold_spans": 4075,
+      "bytes": 612253,
+      "sha256": "c8f7908be3b23f933db2d911b8675544eb4f1254619918a800888c54665f2bed",
+      "source_breakdown": {
+        "openpii_val": 250,
+        "nemotron_test": 250
+      },
+      "upstream_sources": [
+        "ai4privacy/pii-masking-openpii-1.5m@a785eb528e28be2693c3718a27e066970de5dadb (EN val)",
+        "nvidia/Nemotron-PII@b70ffaf5ff39e079776134c5bf4381f00a9fd1ed (test)"
+      ],
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "panel_b",
+      "file": "panels/panel_b_gretel.jsonl",
+      "role": "OOD finance prose",
+      "docs": 500,
+      "gold_spans": 2585,
+      "bytes": 1000902,
+      "sha256": "937d9fffd0220a1de44caf71abcb38cf552f9ee62ed67fe1fc42f54f18768d34",
+      "source_breakdown": {
+        "gretel_finance": 500
+      },
+      "upstream_sources": [
+        "gretelai/synthetic_pii_finance_multilingual@7b844d16738527a04264f50214cb426a4cea0897 (English_test)"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "panel_c",
+      "file": "panels/panel_c_clean.jsonl",
+      "role": "Synthetic tricky zero-PII prose",
+      "docs": 200,
+      "gold_spans": 0,
+      "bytes": 44284,
+      "sha256": "10e8f051ba4a57b60e537d59b85d20b57a0484110940c5a86a0f20a020c6eb23",
+      "source_breakdown": {
+        "clean_eval": 200
+      },
+      "upstream_sources": [
+        "privacy-engine benchmarks/eval_suite.py (disjoint seed/vocab)"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "panel_d",
+      "file": "panels/panel_d_hard.jsonl",
+      "role": "Hard spans & negatives",
+      "docs": 240,
+      "gold_spans": 700,
+      "bytes": 93052,
+      "sha256": "f1ffbded05ac1e7b183b4ccddff4851b46eb1fd484ce87952666c8304c530da5",
+      "source_breakdown": {
+        "pii_span_hard": 240
+      },
+      "upstream_sources": [
+        "aitrainingdatabroker/pii-span-benchmark-hard@afc86eacc25339c8da2c0aefdff0712fae84484d"
+      ],
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "panel_e",
+      "file": "panels/panel_e_cee.jsonl",
+      "role": "UK/US English CEE chat & noisy text",
+      "docs": 400,
+      "gold_spans": 623,
+      "bytes": 137951,
+      "sha256": "91009cee26c749a208ea1c60f3997a8325fec5fa343874bf4820abb8882adc0e",
+      "source_breakdown": {
+        "cee_en_us": 161,
+        "cee_en_uk": 239
+      },
+      "upstream_sources": [
+        "flowxai/cee-pii-bench@84ee883574624e6fde2f81932da187f59b3253e4"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "panel_f",
+      "file": "panels/panel_f_agent.jsonl",
+      "role": "Agentic tool calls, JSON & secrets (OOD)",
+      "docs": 350,
+      "gold_spans": 1694,
+      "bytes": 369998,
+      "sha256": "4bb592bf2b09c7c5ecefb59fab3901df2b73fc6b7463b658877d40d565c8e92b",
+      "source_breakdown": {
+        "tamarillo_ood": 250,
+        "weio_eval_100": 100
+      },
+      "upstream_sources": [
+        "Tamarillo/agent-pii-secrets-2026@6aff3d2484475f14b6cbb633308b083153d1a5e4 (Phi-4 OOD test)",
+        "weio-ops/pii-and-secret-redaction-eval-100@2a57ba9ade2ca39ae137fc40d6e488bd1d8f511e"
+      ],
+      "license": "Apache-2.0 / MIT"
+    },
+    {
+      "id": "panel_g",
+      "file": "panels/panel_g_real_clean.jsonl",
+      "role": "Real benign prose & hard negatives",
+      "docs": 95,
+      "gold_spans": 0,
+      "bytes": 20808,
+      "sha256": "2891eecfba85bbc620c941733b6952938cb1f9c953dc54457bd40b1bb4bf04cf",
+      "source_breakdown": {
+        "pii_span_hard_neg": 12,
+        "weio_neg": 24,
+        "ylemis_en_benign": 8,
+        "oss_docs_clean": 51
+      },
+      "upstream_sources": [
+        "aitrainingdatabroker/pii-span-benchmark-hard (12 negs)",
+        "weio-ops/pii-and-secret-redaction-eval-100 (24 negs)",
+        "Pranshurs/ylemis-india-pii-benchmark@dafb239bab71cd336549de70d3328afc5a1cb652 (8 en-IN benign)",
+        "privacy-engine docs (51 paragraphs)"
+      ],
+      "license": "CC BY 4.0 / MIT / CC0-1.0 / Apache-2.0"
+    },
+    {
+      "id": "panel_h",
+      "file": "panels/panel_h_fresh_clean.jsonl",
+      "role": "Fresh unseen real technical prose (zero-PII)",
+      "docs": 300,
+      "gold_spans": 0,
+      "bytes": 98736,
+      "sha256": "5e57f7e645267e919606aa41abb0fbd1592fdd789b4e45cc810460ae12305c8e",
+      "source_breakdown": {
+        "rfc_holdout": 80,
+        "flask_docs_holdout": 75,
+        "python_holdout": 70,
+        "sklearn_docs_holdout": 75
+      },
+      "upstream_sources": [
+        "IETF RFCs (80 disjoint)",
+        "pallets/flask docs (75)",
+        "scikit-learn docs (75)",
+        "Python 3.12 stdlib docs (70 hash-disjoint)"
+      ],
+      "license": "IETF / BSD-3-Clause / PSF-2.0"
+    }
+  ]
+}

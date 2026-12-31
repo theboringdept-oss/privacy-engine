@@ -1,0 +1,93 @@
+Privacy Engine
+Copyright 2026 Privacy Engine Contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+
+Optional Model Assets and Third-Party Data Attribution
+
+This source distribution contains no model weights, training datasets, or
+third-party binaries.
+
+If you train, export, or redistribute optional native ONNX detectors using
+the training architecture in training/, or load checkpoints derived from the
+public corpora and base encoders listed below, preserve the applicable upstream
+notices and modification statements alongside your model card:
+
+Training & Evaluation Corpora
+
+- OpenPII 1.5M by Ai4Privacy / Ai Suisse SA
+  https://huggingface.co/datasets/ai4privacy/pii-masking-openpii-1.5m
+  Copyright (c) 2026 Ai Suisse SA — declared under CC BY 4.0.
+  Pinned research revision: a785eb528e28be2693c3718a27e066970de5dadb.
+
+- Nemotron-PII by NVIDIA
+  https://huggingface.co/datasets/nvidia/Nemotron-PII
+  Declared under CC BY 4.0.
+  Pinned research revision: b70ffaf5ff39e079776134c5bf4381f00a9fd1ed.
+
+- Gretel PII Masking EN v1 (training) & Synthetic PII Finance Multilingual (eval Panel B only)
+  https://huggingface.co/datasets/gretelai/gretel-pii-masking-en-v1
+  Pinned revision: e06eb1499ca8d54470f085021cd8e54f9efac7fd — Apache-2.0.
+  https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual
+  Pinned revision: 7b844d16738527a04264f50214cb426a4cea0897 — Apache-2.0.
+
+- Gravitee PII Detection Dataset (subsets kiji / urchade / privy only; Gretel finance excluded)
+  https://huggingface.co/datasets/gravitee-io/pii-detection-dataset
+  Pinned revision: c90469d2e6033ae0d94eccb17f9da15ad5d67b0f — Apache-2.0.
+
+- Tamarillo Agent PII Secrets 2026 (qwen3 train split; Phi-4 OOD held out in Panel F)
+  https://huggingface.co/datasets/Tamarillo/agent-pii-secrets-2026
+  Pinned revision: 6aff3d2484475f14b6cbb633308b083153d1a5e4 — Apache-2.0.
+
+- PII-TRACE by Perplexity AI
+  https://huggingface.co/datasets/perplexity-ai/PII-TRACE
+  Pinned revision: 1c3eb67bbd43e8571b4433a9d3d76271f9970eb9 — MIT.
+
+- PII Span Benchmark Hard (eval Panel D & hard negatives in Panel G)
+  https://huggingface.co/datasets/aitrainingdatabroker/pii-span-benchmark-hard
+  Pinned revision: afc86eacc25339c8da2c0aefdff0712fae84484d — CC BY 4.0.
+
+- CEE PII Bench v0.2 (eval Panel E, UK/US English)
+  https://huggingface.co/datasets/flowxai/cee-pii-bench
+  Pinned revision: 84ee883574624e6fde2f81932da187f59b3253e4 — Apache-2.0.
+
+- PII & Secret Redaction Eval 100 (eval Panel F & benign negatives in Panel G)
+  https://huggingface.co/datasets/weio-ops/pii-and-secret-redaction-eval-100
+  Pinned revision: 2a57ba9ade2ca39ae137fc40d6e488bd1d8f511e — MIT.
+
+- Ylemis India PII Benchmark (en-IN benign rows in eval Panel G only)
+  https://huggingface.co/datasets/Pranshurs/ylemis-india-pii-benchmark
+  Pinned revision: dafb239bab71cd336549de70d3328afc5a1cb652 — CC0 1.0.
+
+- Screened zero-PII technical & everyday prose (training + eval Panel H):
+  HuggingFaceTB/cosmopedia-100k (8fdb6dada238c1d46dd8cf61da2fb4f9c36f654d, Apache-2.0),
+  IETF RFCs (rfc-editor.org), Python 3.12 documentation (PSF-2.0), rust-lang/book
+  (MIT/Apache-2.0), fastapi/fastapi (MIT), numpy/numpy (BSD-3-Clause), pallets/flask
+  (BSD-3-Clause), and scikit-learn (BSD-3-Clause).
+
+Base Pretrained Encoders (Optional Tier 2 ONNX Models)
+
+- google/electra-small-discriminator (refs/pr/2, safetensors) — Apache-2.0.
+- jhu-clsp/ettin-encoder-17m (refs/pr/5, safetensors) — MIT.
+- jhu-clsp/ettin-encoder-32m (refs/pr/3, safetensors) — MIT.
+
+Adaptations used in the research training pipeline included English subset
+selection, grouping, category remapping, local windowing, token alignment,
+and SHA-256 / MinHash deduplication against evaluation panels A-H.
+No endorsement by upstream dataset or model publishers is implied.
+
+Optional pluggable detector adapters (HuggingFace transformers, GLiNER,
+Microsoft Presidio) are lazy-imported only when explicitly requested and are
+subject to their own licences and upstream model terms.

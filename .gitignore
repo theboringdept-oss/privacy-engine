@@ -1,0 +1,25 @@
+# Local environments, scratch outputs, and model binaries
+/local/
+/.venv*/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+target/
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.bundle
+*.whl
+*.zip
+*.so
+*.onnx
+*.pt
+*.npz
+*.data
+.DS_Store

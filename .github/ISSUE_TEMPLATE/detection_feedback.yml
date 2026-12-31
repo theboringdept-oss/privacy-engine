@@ -1,0 +1,65 @@
+name: Detection Feedback (Missed PII / False Positive)
+description: Report a missed sensitive item or over-masked safe phrase using invented text only.
+title: "[detection]: "
+labels: ["detection"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy reminder:** **Never paste real personal data or real user messages.** Recreate the pattern with completely invented values (for example, `Alice Tan`, `alice@example.invalid`).
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - Missed PII (false negative)
+        - Over-masked safe text (false positive)
+        - Wrong entity category or span boundary
+    validations:
+      required: true
+
+  - type: dropdown
+    id: model
+    attributes:
+      label: Model tier
+      options:
+        - rules (zero-dep)
+        - nano (3.5M)
+        - mini (13.5M)
+        - base (16.9M)
+        - pro (32.1M)
+    validations:
+      required: true
+
+  - type: input
+    id: policy
+    attributes:
+      label: Policy preset & regional pack
+      placeholder: 'preset="llm", regions=()'
+    validations:
+      required: true
+
+  - type: textarea
+    id: example_text
+    attributes:
+      label: Synthetic / invented example text
+      description: Replace all real names, IDs, emails, and addresses with invented stand-ins.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Specify which spans should be masked or left untouched.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: pii_confirm
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I confirm the example above is 100% invented/synthetic and contains NO real PII or secrets.
+          required: true
