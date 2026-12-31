@@ -18,7 +18,7 @@ accelerator (`_privacy_engine_rs`) are strictly opt-in.
 
 - **Python accelerator wheel (`maturin`):** [`pyproject.toml`](pyproject.toml) targeting `crates/privacy-engine-py/Cargo.toml`.
 - **Docker sidecar:** [`Dockerfile.sidecar`](Dockerfile.sidecar) (multi-stage builder → non-root `debian:bookworm-slim` with `/health` check).
-- **Reproducible release artifacts + SHA-256 sums:** [`scripts/package_release.sh`](scripts/package_release.sh) (outputs to `local/dist-rust/`).
+- **Reproducible release artifacts + SHA-256 sums:** [`scripts/package_release.sh`](scripts/package_release.sh) (outputs to `local/dist-rust/`). Run it as `bash scripts/package_release.sh` from `rust/`; the published file is not marked executable.
 
 ### Sidecar HTTP Endpoints (`privacy-engine-server`)
 
