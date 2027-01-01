@@ -20,7 +20,7 @@ unicode-normalization = "0.1"
 serde = { version = "1", features = ["derive"], optional = true }
 serde_json = { version = "1", optional = true }
 rusqlite = { version = "0.44", features = ["bundled"], optional = true }
-sha2 = { version = "0.10", optional = true }
+sha2 = { version = "0.11", optional = true }
 ndarray = { version = "0.17", optional = true }
 ort = { version = "=2.0.0-rc.15", optional = true, default-features = false, features = ["std", "ndarray", "load-dynamic"] }
 tokenizers = { version = "0.22.2", optional = true, default-features = false, features = ["fancy-regex"] }
